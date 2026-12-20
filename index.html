@@ -103,7 +103,7 @@ body.touch-device #mobileControls{display:block}
 <div id="comboBadge">COMBO &times;1</div>
 <button id="pauseTouch" type="button" aria-label="Pause">II</button>
 <div id="center"><i></i><i></i><i></i><i></i><i></i></div><div id="mobileControls"><button id="leftTouch" type="button">◀</button><button id="rightTouch" type="button">▶</button><button id="jumpTouch" type="button">▲</button><button id="fireTouch" type="button">FIRE</button><button id="dashTouch" type="button">DASH</button><button id="elevatorTouch" type="button">ENTER LIFT</button><div id="weaponDock"><button id="weaponPrev" type="button" aria-label="Previous weapon">‹</button><span id="dockWeapon">VX-7 CARBINE</span><button id="weaponNext" type="button" aria-label="Next weapon">›</button></div></div><div id="banner"></div><div id="prompt">RELOADING</div><div id="elevatorHint">E // ENTER ELEVATOR</div><div id="qualityTag">COMPAT MODE</div></div>
-<div id="menu"><div class="card"><h1>NIGEL</h1><div class="subtitle">NIGHTFALL // SCI-FI SURVIVAL</div><div class="story">ECHO STATION stopped transmitting three hours ago. The emergency beacon is still active. The life signs are not human.<br><br><strong>Suit up. Enter the dark. Make it out.</strong></div><div class="flex"><button id="play" type="button">DEPLOY</button><button id="how" type="button">HOW TO PLAY</button></div><div id="help" style="display:none" class="keylist"><div><span>W A S D / ARROWS</span> — Move</div><div><span>MOUSE</span> — Aim</div><div><span>LEFT CLICK</span> — Fire</div><div><span>R</span> — Reload</div><div><span>SHIFT</span> — Dash</div><div><span>1–6 / Q / E</span> — Weapon select / cycle</div><div><span>SPACE</span> — Jump</div><div><span>MOBILE / TABLET</span> — Tap ‹ / › to switch guns</div><div><span>RAIL LANCE</span> — Laser pierces 3 enemies; 5-second charge</div><div><span>SHOTGUN</span> — Wide spread; each pellet stops at its first target</div><div><span>SMG</span> — Low damage per bullet, high fire rate</div><div><span>LEVEL THREAT</span> — Enemy health and damage double every floor</div><div><span>E</span> — Enter an open elevator after clearing a boss wave</div><div><span>ESC</span> — Pause</div></div><div class="keylist"><div><span>WASD</span> movement</div><div><span>CLICK</span> shoot</div><div><span>SHIFT</span> dash</div><div><span>1 / 2</span> swap weapon</div></div></div></div>
+<div id="menu"><div class="card"><h1>NIGEL</h1><div class="subtitle">NIGHTFALL // SCI-FI SURVIVAL</div><div class="story">ECHO STATION stopped transmitting three hours ago. The emergency beacon is still active. The life signs are not human.<br><br><strong>Suit up. Enter the dark. Make it out.</strong></div><div class="flex"><button id="play" type="button">DEPLOY</button><button id="how" type="button">HOW TO PLAY</button></div><div id="help" style="display:none" class="keylist"><div><span>W A S D / ARROWS</span> — Move</div><div><span>MOUSE</span> — Aim</div><div><span>LEFT CLICK</span> — Fire</div><div><span>R</span> — Reload</div><div><span>SHIFT</span> — Dash</div><div><span>1–6 / Q / E</span> — Weapon select / cycle</div><div><span>SPACE</span> — Jump</div><div><span>MOBILE / TABLET</span> — Tap ‹ / › to switch guns</div><div><span>RAIL LANCE</span> — Laser pierces 3 enemies; 3.6-second charge</div><div><span>SHOTGUN</span> — Wide spread; each pellet stops at its first target</div><div><span>SMG</span> — Low damage per bullet, high fire rate</div><div><span>LEVEL THREAT</span> — Enemy health and damage rise +45% each floor</div><div><span>E</span> — Enter an open elevator after clearing a boss wave</div><div><span>ESC</span> — Pause</div></div><div class="keylist"><div><span>WASD</span> movement</div><div><span>CLICK</span> shoot</div><div><span>SHIFT</span> dash</div><div><span>1 / 2</span> swap weapon</div></div></div></div>
 <div id="pause"><div class="card"><h1 style="font-size:60px;letter-spacing:8px">PAUSED</h1><div class="subtitle">TACTICAL HOLD</div><button id="resume" type="button">RESUME</button><button id="quit" type="button">RETURN TO MENU</button></div></div>
 <div id="over"><div class="card"><h1 id="resulttitle" style="font-size:60px;letter-spacing:6px">MISSION FAILED</h1><div class="subtitle">ECHO STATION // POST-MISSION REPORT</div><div class="statrow"><div>ALIENS KILLED<b id="kills">0</b></div><div>WAVE REACHED<b id="waves">1</b></div><div>BEST<b id="bestScore">0</b></div><div>TIME SURVIVED<b id="time">0:00</b></div></div><button id="again" type="button">REDEPLOY</button><button id="home" type="button">MAIN MENU</button></div></div>
 <script>
@@ -187,12 +187,12 @@ body.touch-device #mobileControls{display:block}
   window.addEventListener('orientationchange', onResize);
 
   var weapons = [
-    { name: 'VX-7 CARBINE', short: 'CARBINE', mag: 30, rate: 0.105, damage: 1.25, spread: 0.018, bullets: 1, speed: 1250, color: '#7ef4ff', sound: 0, kind: 'bolt' },
-    { name: 'M-12 SHREDDER', short: 'SHOTGUN', mag: 8, rate: 0.52, damage: 1.35, spread: 0.24, bullets: 7, speed: 850, color: '#ffcf88', sound: 1, kind: 'pellet' },
-    { name: 'KESTREL SMG', short: 'SMG', mag: 45, rate: 0.065, damage: 0.32, spread: 0.075, bullets: 1, speed: 1080, color: '#a9ff9c', sound: 2, kind: 'tracer' },
-    { name: 'ARC-9 BURST', short: 'BURST', mag: 24, rate: 0.28, damage: 1.0, spread: 0.052, bullets: 3, speed: 1180, color: '#d7a4ff', sound: 3, kind: 'arc' },
-    { name: 'LASER RAIL LANCE', short: 'LASER', mag: 5, rate: 5, damage: 8.5, spread: 0.004, bullets: 1, speed: 1850, color: '#ff83c9', sound: 4, kind: 'rail', pierce: 3 },
-    { name: 'NOVA LAUNCHER', short: 'NOVA', mag: 4, rate: 0.92, damage: 8, spread: 0.025, bullets: 1, speed: 610, color: '#ff9c64', sound: 5, kind: 'nova', explosive: true }
+    { name: 'VX-7 CARBINE', short: 'CARBINE', mag: 30, rate: 0.115, damage: 1.35, spread: 0.016, bullets: 1, speed: 1250, color: '#7ef4ff', sound: 0, kind: 'bolt' },
+    { name: 'M-12 SHREDDER', short: 'SHOTGUN', mag: 8, rate: 0.56, damage: 1.15, spread: 0.22, bullets: 6, speed: 860, color: '#ffcf88', sound: 1, kind: 'pellet' },
+    { name: 'KESTREL SMG', short: 'SMG', mag: 45, rate: 0.072, damage: 0.62, spread: 0.068, bullets: 1, speed: 1100, color: '#a9ff9c', sound: 2, kind: 'tracer' },
+    { name: 'ARC-9 BURST', short: 'BURST', mag: 24, rate: 0.30, damage: 1.05, spread: 0.048, bullets: 3, speed: 1180, color: '#d7a4ff', sound: 3, kind: 'arc' },
+    { name: 'LASER RAIL LANCE', short: 'LASER', mag: 5, rate: 3.6, damage: 7.5, spread: 0.004, bullets: 1, speed: 1850, color: '#ff83c9', sound: 4, kind: 'rail', pierce: 3 },
+    { name: 'NOVA LAUNCHER', short: 'NOVA', mag: 4, rate: 0.98, damage: 6.5, spread: 0.024, bullets: 1, speed: 620, color: '#ff9c64', sound: 5, kind: 'nova', explosive: true }
   ];
 
   window.addEventListener('keydown', function(e){
@@ -297,7 +297,7 @@ body.touch-device #mobileControls{display:block}
     elevator.entering = true; elevator.time = 0; transitionT = 2.65;
     updateElevatorPrompt(); playElevatorSound(); banner('LIFT SEALED // DESCENDING');
   }
-  function threatMultiplier(){ return Math.pow(2, Math.min(20, Math.max(0, wave - 1))); }
+  function threatMultiplier(){ return Math.round((1 + (wave - 1) * 0.45) * 100) / 100; }
   function finishElevatorRide(){
     transitionT = 0; wave++; nextBossAt = score + 10; bossSpawned = false; waveClearPending = false; elevator = null;
     shots = []; particles = []; pickups = []; bombers = []; bombs = []; airExplosions = []; floatTexts = [];
@@ -436,7 +436,7 @@ body.touch-device #mobileControls{display:block}
     playImpactSound(a.type === 'boss' || a.type === 'brute');
     if (sourceWeapon === 1) { shotgunGoreBurst(a); banner('SHOTGUN ELIMINATION // ICHOR SPLASH'); }
     if (comboCount >= 3) addFloatText(a.x + a.w / 2, a.y - 8, '\u00d7' + comboCount, '#ffcf66', 13);
-    if (Math.random() < 0.22) pickups.push({ x: a.x, y: p.ground - 30, type: Math.random() < 0.58 ? 'med' : 'ammo', life: 15 });
+    if (Math.random() < 0.28) pickups.push({ x: a.x, y: p.ground - 30, type: Math.random() < 0.68 ? 'med' : 'ammo', life: 18 });
     if (a.type === 'boss') {
       waveClearPending = true; reserve = 999;
       p.armor = Math.min(50, p.armor + 8); p.hp = Math.min(100, p.hp + 15);
@@ -484,7 +484,7 @@ body.touch-device #mobileControls{display:block}
   var BOMBER_TILE = 48, BOMBER_HALF = BOMBER_TILE * 2.5, BOMBER_SIZE = BOMBER_TILE * 5;
   function spawnBomber(){
     if (state !== 'playing' || waveClearPending || (elevator && elevator.active)) return;
-    bomberSpawnT = 8 + Math.random() * 11;
+    bomberSpawnT = 12 + Math.random() * 10;
     var side = Math.random() < 0.5 ? -1 : 1;
     var spread = Math.max(440, w * 1.05);
     var targetX = Math.max(90, Math.min(worldWidth - 90, p.x + (Math.random() - 0.5) * spread + p.vx * (0.15 + Math.random() * 1.1)));
@@ -497,7 +497,7 @@ body.touch-device #mobileControls{display:block}
     airExplosions.push({ x: b.x, ground: ground, t: 0, duration: 0.82 });
     if (airExplosions.length > 4) airExplosions.shift();
     shake = Math.max(shake, 11); flash = Math.max(flash, 0.12); playBombImpact();
-    if (p.x < right && p.x + p.w > left && p.y < bottom && p.y + p.h > top) damage(Math.min(100, 55 + 7 * (wave - 1)), true);
+    if (p.x < right && p.x + p.w > left && p.y < bottom && p.y + p.h > top) damage(Math.min(48, 28 + 3.5 * (wave - 1)), true);
     var cnt = quality < 0.8 ? 14 : 26;
     for (var i = 0; i < cnt; i++) {
       var a = Math.random() * Math.PI * 2, v = 75 + Math.random() * 350;
@@ -513,7 +513,7 @@ body.touch-device #mobileControls{display:block}
         b.x = b.startX + (b.targetX - b.startX) * ease;
         b.y = -42 + 128 * ease;
       } else {
-        if (!b.dropped) { b.dropped = true; bombs.push({ x: b.targetX, y: b.y + 20, vy: 680, drift: (Math.random() - 0.5) * 190, ground: p.ground, fuse: 0.42 }); }
+        if (!b.dropped) { b.dropped = true; bombs.push({ x: b.targetX, y: b.y + 20, vy: 680, drift: (Math.random() - 0.5) * 190, ground: p.ground, fuse: 0.65 }); }
         b.y -= 460 * dt; b.x += b.side * (95 + Math.random() * 35) * dt;
         if (b.y < -75) b.dead = true;
       }
@@ -572,7 +572,7 @@ body.touch-device #mobileControls{display:block}
     if (p.inv > 0) return;
     var absorbed = direct ? 0 : Math.min(p.armor, n * 0.4);
     p.armor -= absorbed; p.hp -= direct ? n : (n - absorbed);
-    p.inv = 0.5; hitT = 0.2; shake = 13;
+    p.inv = 0.7; hitT = 0.2; shake = 11;
     for (var i = 0; i < (quality < 0.8 ? 10 : 18); i++) part(p.x + p.w / 2, p.y + p.h / 2, '#ff536b', Math.random() * 320 - 160, Math.random() * -230, 0.5);
     updateUI();
     if (p.hp <= 0) endGame();
@@ -773,7 +773,7 @@ body.touch-device #mobileControls{display:block}
     if (mouse.down) shoot();
     if (!waveClearPending && !(elevator && elevator.active)) {
       spawnT -= dt;
-      if (spawnT <= 0 && enemies.length < (isLegacyDevice() ? 22 : 34)) { enemySpawn(); spawnT = Math.max(0.22, (1.35 - score * 0.009) / threatMultiplier()); }
+      if (spawnT <= 0 && enemies.length < (isLegacyDevice() ? 22 : 34)) { enemySpawn(); spawnT = Math.max(0.42, (1.55 - score * 0.006) / Math.sqrt(threatMultiplier())); }
       bomberSpawnT -= dt; if (bomberSpawnT <= 0) spawnBomber();
     }
     camX = Math.max(0, Math.min(worldWidth - w, p.x - w * 0.4));
